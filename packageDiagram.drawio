@@ -1,0 +1,34 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36" version="27.0.6">
+  <diagram name="Package Diagram Full" id="XCpT7VY8NGWoIpn2W0wn">
+    <mxGraphModel dx="1426" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="xgaUhenlXaVvhl0JTEOH-1" value="presentation" style="shape=folder;" vertex="1" parent="1">
+          <mxGeometry x="20" y="100" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xgaUhenlXaVvhl0JTEOH-2" value="businessLayer" style="shape=folder;" vertex="1" parent="1">
+          <mxGeometry x="230" y="100" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xgaUhenlXaVvhl0JTEOH-3" value="dataAccessLayer" style="shape=folder;" vertex="1" parent="1">
+          <mxGeometry x="460" y="220" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xgaUhenlXaVvhl0JTEOH-4" value="model" style="shape=folder;" vertex="1" parent="1">
+          <mxGeometry x="460" y="20" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="xgaUhenlXaVvhl0JTEOH-5" style="endArrow=block;" edge="1" parent="1" source="xgaUhenlXaVvhl0JTEOH-1" target="xgaUhenlXaVvhl0JTEOH-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xgaUhenlXaVvhl0JTEOH-6" style="endArrow=block;" edge="1" parent="1" source="xgaUhenlXaVvhl0JTEOH-2" target="xgaUhenlXaVvhl0JTEOH-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xgaUhenlXaVvhl0JTEOH-7" style="endArrow=block;" edge="1" parent="1" source="xgaUhenlXaVvhl0JTEOH-2" target="xgaUhenlXaVvhl0JTEOH-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xgaUhenlXaVvhl0JTEOH-8" style="endArrow=block;" edge="1" parent="1" source="xgaUhenlXaVvhl0JTEOH-3" target="xgaUhenlXaVvhl0JTEOH-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,20 +1,21 @@
+
 package presentation;
 
 import businessLayer.ClientBLL;
 import model.Client;
 
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.util.List;
 
 public class ClientView extends JFrame {
     private final ClientBLL clientBLL = new ClientBLL();
-    private final DefaultTableModel model = new DefaultTableModel();
-    private final JTable table = new JTable(model);
+    private final JTable table;
+    private final AbstractClass<Client> tableGenerator = new AbstractClass<>();
 
     public ClientView() {
-        super("Client Management");
+        setTitle("Client Management");
         setSize(800, 500);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -26,18 +27,13 @@ public class ClientView extends JFrame {
         title.setForeground(Color.WHITE);
         add(title, BorderLayout.NORTH);
 
-        model.addColumn("ID");
-        model.addColumn("Name");
-        model.addColumn("Email");
-
+        DefaultTableModel model = tableGenerator.generateTable(clientBLL.getAllClients());
+        table = new JTable(model);
         table.setFillsViewportHeight(true);
-        JScrollPane scrollPane = new JScrollPane(table);
-        add(scrollPane, BorderLayout.CENTER);
-        refreshTable();
+        add(new JScrollPane(table), BorderLayout.CENTER);
 
         JPanel inputPanel = new JPanel(new FlowLayout());
         inputPanel.setBackground(Color.GRAY);
-
         JTextField nameField = new JTextField(10);
         JTextField emailField = new JTextField(10);
         JButton addBtn = createStyledButton("Add");
@@ -60,13 +56,18 @@ public class ClientView extends JFrame {
         deleteBtn.addActionListener(e -> {
             int selected = table.getSelectedRow();
             if (selected != -1) {
-                int id = (int) model.getValueAt(selected, 0);
+                int id = (int) table.getValueAt(selected, 0);
                 clientBLL.deleteClient(id);
                 refreshTable();
             }
         });
 
         setVisible(true);
+    }
+
+    private void refreshTable() {
+        DefaultTableModel model = tableGenerator.generateTable(clientBLL.getAllClients());
+        table.setModel(model);
     }
 
     private JButton createStyledButton(String text) {
@@ -76,13 +77,5 @@ public class ClientView extends JFrame {
         button.setFont(new Font("Arial", Font.BOLD, 16));
         button.setFocusPainted(false);
         return button;
-    }
-
-    private void refreshTable() {
-        model.setRowCount(0);
-        List<Client> clients = clientBLL.getAllClients();
-        for (Client c : clients) {
-            model.addRow(new Object[]{c.getId(), c.getName(), c.getEmail()});
-        }
     }
 }

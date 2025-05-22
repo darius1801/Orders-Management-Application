@@ -1,20 +1,21 @@
+
 package presentation;
 
 import businessLayer.ProductBLL;
 import model.Product;
 
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.util.List;
 
 public class ProductView extends JFrame {
     private final ProductBLL productBLL = new ProductBLL();
-    private final DefaultTableModel model = new DefaultTableModel();
-    private final JTable table = new JTable(model);
+    private final JTable table;
+    private final AbstractClass<Product> tableGenerator = new AbstractClass<>();
 
     public ProductView() {
-        super("Product Management");
+        setTitle("Product Management");
         setSize(800, 500);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -26,19 +27,13 @@ public class ProductView extends JFrame {
         title.setForeground(Color.WHITE);
         add(title, BorderLayout.NORTH);
 
-        model.addColumn("ID");
-        model.addColumn("Name");
-        model.addColumn("Stock");
-        model.addColumn("Price");
-
+        DefaultTableModel model = tableGenerator.generateTable(productBLL.getAllProducts());
+        table = new JTable(model);
         table.setFillsViewportHeight(true);
-        JScrollPane scrollPane = new JScrollPane(table);
-        add(scrollPane, BorderLayout.CENTER);
-        refreshTable();
+        add(new JScrollPane(table), BorderLayout.CENTER);
 
         JPanel inputPanel = new JPanel(new FlowLayout());
         inputPanel.setBackground(Color.GRAY);
-
         JTextField nameField = new JTextField(10);
         JTextField stockField = new JTextField(5);
         JTextField priceField = new JTextField(5);
@@ -58,10 +53,9 @@ public class ProductView extends JFrame {
 
         addBtn.addActionListener(e -> {
             try {
-                String name = nameField.getText();
-                int stock = Integer.parseInt(stockField.getText());
-                double price = Double.parseDouble(priceField.getText());
-                productBLL.addProduct(new Product(0, name, stock, price));
+                productBLL.addProduct(new Product(0, nameField.getText(),
+                        Integer.parseInt(stockField.getText()),
+                        Double.parseDouble(priceField.getText())));
                 refreshTable();
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Invalid input!", "Error", JOptionPane.ERROR_MESSAGE);
@@ -71,13 +65,18 @@ public class ProductView extends JFrame {
         deleteBtn.addActionListener(e -> {
             int selected = table.getSelectedRow();
             if (selected != -1) {
-                int id = (int) model.getValueAt(selected, 0);
+                int id = (int) table.getValueAt(selected, 0);
                 productBLL.deleteProduct(id);
                 refreshTable();
             }
         });
 
         setVisible(true);
+    }
+
+    private void refreshTable() {
+        DefaultTableModel model = tableGenerator.generateTable(productBLL.getAllProducts());
+        table.setModel(model);
     }
 
     private JButton createStyledButton(String text) {
@@ -87,13 +86,5 @@ public class ProductView extends JFrame {
         button.setFont(new Font("Arial", Font.BOLD, 16));
         button.setFocusPainted(false);
         return button;
-    }
-
-    private void refreshTable() {
-        model.setRowCount(0);
-        List<Product> products = productBLL.getAllProducts();
-        for (Product p : products) {
-            model.addRow(new Object[]{p.getId(), p.getName(), p.getStock(), p.getPrice()});
-        }
     }
 }

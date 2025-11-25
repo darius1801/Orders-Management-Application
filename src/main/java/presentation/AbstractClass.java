@@ -6,7 +6,8 @@ import java.util.List;
 
 public class AbstractClass<T> {
     public DefaultTableModel generateTable(List<T> objects) {
-        if (objects == null || objects.isEmpty()) return new DefaultTableModel();
+        if (objects == null || objects.isEmpty())
+            return new DefaultTableModel();
 
         Class<?> clazz = objects.get(0).getClass();
         Field[] fields = clazz.getDeclaredFields();
